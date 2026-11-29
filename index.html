@@ -1,19 +1,119 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="UTF-8">
-    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
-    <link href="./styles.css" rel="stylesheet">
-    <title>Hello World!</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-    We are using Node.js <span id="node-version"></span>,
-    Chromium <span id="chrome-version"></span>,
-    and Electron <span id="electron-version"></span>.
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Hello Vijay! 👋</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    <!-- You can also require other files to run in this process -->
-    <script src="./renderer.js"></script>
-  </body>
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 200% 200%;
+      animation: bgMove 10s ease infinite;
+      overflow: hidden;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 24px;
+      padding: 40px 48px;
+      width: 90%;
+      max-width: 560px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.6s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .wave {
+      font-size: 64px;
+      display: inline-block;
+      transform-origin: 70% 70%;
+      animation: wave 1.8s ease-in-out infinite;
+    }
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      40% { transform: rotate(-4deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 10px 0 6px;
+      background: linear-gradient(90deg, #667eea, #c03fd1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .greeting { font-size: 18px; color: #555; margin-bottom: 18px; }
+    .clock { font-size: 28px; font-weight: 600; color: #764ba2; margin-bottom: 24px; }
+
+    .btn {
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #667eea, #c03fd1);
+      box-shadow: 0 6px 18px rgba(118, 75, 162, 0.4);
+      transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.04); }
+    .btn:active { transform: scale(0.97); }
+
+    .message { min-height: 28px; margin-top: 18px; font-size: 18px; color: #333; }
+
+    .badges { margin-top: 26px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .badge { background: #f1ecfa; color: #5a3d8a; padding: 6px 12px; border-radius: 999px; font-size: 12px; }
+
+    .floating {
+      position: fixed;
+      font-size: 30px;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="wave">👋</div>
+    <h1>Hello Vijay!</h1>
+    <p class="greeting" id="greeting">Welcome to your first Electron app 🚀</p>
+    <div class="clock" id="clock">⏰ --:--:--</div>
+
+    <button class="btn" id="funBtn">✨ Click me!</button>
+    <p class="message" id="message"></p>
+
+    <div class="badges">
+      <span class="badge">⚡ Electron <span id="electron-version"></span></span>
+      <span class="badge">🟢 Node <span id="node-version"></span></span>
+      <span class="badge">🌐 Chromium <span id="chrome-version"></span></span>
+    </div>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
 </html>
