@@ -20,7 +20,7 @@ function updateClock () {
 const messages = [
   'You built this with GitHub Actions! 🚀',
   'Your CI/CD pipeline is working! ✅',
-  'Vijay, you are doing amazing! 💪',
+  'Meghana, you are doing amazing! 💪',
   'From code to .exe automatically! 🎯',
   'Keep learning, keep building! 📚',
   'Electron + GitHub = Magic ✨'
