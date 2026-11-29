@@ -1,22 +1,33 @@
 {
-  "name": "minimal-repro",
+  "name": "my-electron-app",
   "version": "1.0.0",
-  "description": "A minimal Electron application",
+  "description": "Electron CI/CD demo",
   "main": "main.js",
+  "author": "Your Name",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
   },
-  "repository": "https://github.com/electron/minimal-repro",
-  "keywords": [
-    "Electron",
-    "quick",
-    "start",
-    "tutorial",
-    "demo"
-  ],
-  "author": "GitHub",
-  "license": "CC0-1.0",
+  "build": {
+    "appId": "com.example.myelectronapp",
+    "productName": "MyElectronApp",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github"
+      }
+    ]
+  },
   "devDependencies": {
-    "electron": "^45.3.4"
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
   }
 }
